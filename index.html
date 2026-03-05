@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cheapo Industries</title>
+  <meta name="description" content="Cheapo Industries makes and sells all sorts of stuff — surprisingly decent, reliably cheap." />
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --card:#101826;
+      --text:#e8eef7;
+      --muted:#a8b3c7;
+      --line:rgba(255,255,255,.10);
+      --accent:#7dd3fc;
+      --accent2:#a78bfa;
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+      --radius: 22px;
+      --max: 1100px;
+      --pad: clamp(18px, 3vw, 28px);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1000px 600px at 15% -10%, rgba(125,211,252,.22), transparent 55%),
+        radial-gradient(900px 600px at 90% 0%, rgba(167,139,250,.22), transparent 60%),
+        linear-gradient(180deg, #070a0f, var(--bg));
+    }
+
+    a{color:inherit; text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 var(--pad)}
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:20;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(11,15,20,.82), rgba(11,15,20,.55));
+      border-bottom:1px solid var(--line);
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:14px 0;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:750;
+      letter-spacing:.2px;
+    }
+
+    .logo{
+      width:38px;
+      height:38px;
+      border-radius:14px;
+      background:
+        radial-gradient(12px 12px at 30% 30%, rgba(255,255,255,.8), transparent 60%),
+        linear-gradient(135deg, rgba(125,211,252,.95), rgba(167,139,250,.95));
+      box-shadow: 0 8px 30px rgba(125,211,252,.18);
+      border: 1px solid rgba(255,255,255,.20);
+    }
+
+    .navlinks{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .pill{
+      border:1px solid var(--line);
+      padding:9px 12px;
+      border-radius:999px;
+      color:var(--muted);
+      transition: transform .15s ease, border-color .15s ease, color .15s ease;
+      background: rgba(16,24,38,.35);
+    }
+    .pill:hover{transform: translateY(-1px); border-color: rgba(125,211,252,.35); color: var(--text); text-decoration:none}
+
+    .cta{
+      border:1px solid rgba(125,211,252,.40);
+      background: linear-gradient(135deg, rgba(125,211,252,.14), rgba(167,139,250,.12));
+      color: var(--text);
+    }
+
+    main{padding: 34px 0 70px}
+
+    .hero{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 22px;
+      align-items:stretch;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 900px){
+      .hero{grid-template-columns: 1fr;}
+      .nav{flex-direction:column; align-items:stretch}
+      .navlinks{justify-content:flex-start}
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(16,24,38,.72), rgba(16,24,38,.48));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+
+    .heroLeft{
+      padding: 28px;
+      position:relative;
+      min-height: 340px;
+    }
+
+    h1{
+      margin:0 0 10px 0;
+      font-size: clamp(34px, 4.4vw, 56px);
+      line-height: 1.02;
+      letter-spacing: -0.6px;
+    }
+
+    .sub{
+      margin: 10px 0 18px 0;
+      color: var(--muted);
+      font-size: clamp(15px, 1.6vw, 18px);
+      line-height: 1.55;
+      max-width: 60ch;
+    }
+
+    .heroActions{display:flex; gap:12px; flex-wrap:wrap; margin-top: 18px}
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(11,15,20,.35);
+      color: var(--text);
+      font-weight: 650;
+      transition: transform .15s ease, border-color .15s ease, background .15s ease;
+    }
+    .btn:hover{transform: translateY(-1px); border-color: rgba(255,255,255,.22); text-decoration:none}
+
+    .btn.primary{
+      border-color: rgba(125,211,252,.55);
+      background: linear-gradient(135deg, rgba(125,211,252,.20), rgba(167,139,250,.16));
+    }
+
+    .spark{
+      position:absolute;
+      inset:auto -80px -100px auto;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle at 30% 30%, rgba(125,211,252,.45), transparent 55%),
+                  radial-gradient(circle at 70% 60%, rgba(167,139,250,.35), transparent 55%);
+      filter: blur(2px);
+      opacity: .9;
+      transform: rotate(18deg);
+      pointer-events:none;
+    }
+
+    .heroRight{
+      display:flex;
+      flex-direction:column;
+    }
+
+    .contact{
+      padding: 22px;
+      display:flex;
+      flex-direction:column;
+      gap: 10px;
+    }
+
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-weight:700;
+      color: var(--text);
+      letter-spacing:.2px;
+    }
+
+    .muted{color: var(--muted)}
+
+    .phoneBox{
+      margin-top: 6px;
+      padding: 14px;
+      border-radius: 18px;
+      border: 1px dashed rgba(255,255,255,.20);
+      background: rgba(11,15,20,.35);
+    }
+
+    .phone{
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: .3px;
+    }
+
+    .grid{
+      margin-top: 22px;
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 900px){
+      .grid{grid-template-columns: 1fr;}
+    }
+
+    .feature{padding: 18px;}
+    .feature h3{margin: 0 0 6px 0; font-size: 18px}
+    .feature p{margin: 0; color: var(--muted); line-height: 1.55}
+
+    section{margin-top: 24px}
+
+    .sectionTitle{
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      color: rgba(232,238,247,.72);
+      margin: 0 0 12px 0;
+    }
+
+    .products{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 900px){
+      .products{grid-template-columns: 1fr;}
+    }
+
+    .product{padding:18px; display:flex; flex-direction:column; gap:8px}
+    .tag{
+      display:inline-flex;
+      align-self:flex-start;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.16);
+      color: rgba(232,238,247,.86);
+      background: rgba(11,15,20,.25);
+    }
+    .product .name{font-weight: 800; font-size: 18px}
+    .product .desc{color: var(--muted); line-height: 1.55; margin:0}
+
+    footer{
+      border-top:1px solid var(--line);
+      padding: 26px 0 34px;
+      color: rgba(232,238,247,.70);
+    }
+
+    .foot{
+      display:flex;
+      justify-content:space-between;
+      gap: 16px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .small{font-size: 13px; color: rgba(232,238,247,.62)}
+
+    .notice{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(16,24,38,.35);
+      border-radius: 16px;
+      padding: 12px 14px;
+      color: rgba(232,238,247,.72);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .icon{
+      width: 18px;
+      height: 18px;
+      display:inline-block;
+      vertical-align:-3px;
+      opacity:.9;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="nav">
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <div>Cheapo Industries</div>
+            <div class="small">We make and sell all sorts of stuff.</div>
+          </div>
+        </div>
+
+        <nav class="navlinks" aria-label="Site">
+          <a class="pill" href="#products">Products</a>
+          <a class="pill" href="#about">About</a>
+          <a class="pill cta" href="#support">Customer Services</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="hero">
+        <div class="card heroLeft">
+          <h1>Big variety.
+            <br />Small prices.</h1>
+          <p class="sub">From everyday essentials to odd little inventions, Cheapo Industries makes and sells all sorts of stuff — designed to be simple, useful, and affordable.</p>
+
+          <div class="heroActions">
+            <a class="btn primary" href="#products" aria-label="Browse products">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 7h12M6 12h12M6 17h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              Browse products
+            </a>
+            <a class="btn" href="#support" aria-label="Contact customer services">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4h16v16H4V4Z" stroke="currentColor" stroke-width="2" opacity=".0"/><path d="M6.5 10.5c1.4 2.7 3.8 5.1 6.5 6.5l1.7-1.7c.3-.3.8-.4 1.2-.3 1.3.4 2.7.6 4.1.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.8 21 3 13.2 3 3c0-.6.4-1 1-1h3.3c.6 0 1 .4 1 1 0 1.4.2 2.8.6 4.1.1.4 0 .9-.3 1.2l-1.1 1.2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Customer services
+            </a>
+          </div>
+
+          <div class="spark" aria-hidden="true"></div>
+        </div>
+
+        <aside class="card heroRight" id="support">
+          <div class="contact">
+            <div class="kicker">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 22a8 8 0 0 0 8-8V7.5A3.5 3.5 0 0 0 16.5 4h-9A3.5 3.5 0 0 0 4 7.5V14a8 8 0 0 0 8 8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 11h.01M12 11h.01M16 11h.01" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+              Customer Services
+            </div>
+            <div class="muted">Need help with an order, a return, or a question about a product? Call us.</div>
+
+            <div class="phoneBox" role="group" aria-label="Customer services phone number">
+              <div class="small">Phone</div>
+              <div class="phone">
+                <a href="tel:+442045381927" aria-label="Call customer services on 020 4538 1927">020 4538 1927</a>
+              </div>
+              <div class="small">Mon–Fri, 9:00–17:30</div>
+            </div>
+
+            <div class="notice">
+              Tip: If you’re on mobile, tap the number to call. If you’re on desktop, you can still click it if your system supports calling.
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="grid" aria-label="Key features">
+        <div class="card feature">
+          <h3>Stuff that works</h3>
+          <p>Simple, practical products with no fuss. If it’s in the shop, it’s there for a reason.</p>
+        </div>
+        <div class="card feature">
+          <h3>Fair pricing</h3>
+          <p>We keep margins low and volume high. You get decent value without the brand tax.</p>
+        </div>
+        <div class="card feature">
+          <h3>Human support</h3>
+          <p>Call customer services on <a href="tel:+442045381927">020 4538 1927</a> and speak to a real person.</p>
+        </div>
+      </div>
+
+      <section id="products">
+        <h2 class="sectionTitle">Popular categories</h2>
+        <div class="products">
+          <div class="card product">
+            <span class="tag">Home</span>
+            <div class="name">Kitchen & household</div>
+            <p class="desc">Budget-friendly basics that are surprisingly sturdy: organisers, utensils, cleaning bits, and more.</p>
+          </div>
+          <div class="card product">
+            <span class="tag">Tech-ish</span>
+            <div class="name">Gadgets & cables</div>
+            <p class="desc">Chargers, leads, adapters, and handy little tools that save the day when you’re in a pinch.</p>
+          </div>
+          <div class="card product">
+            <span class="tag">Outdoors</span>
+            <div class="name">Travel & utility</div>
+            <p class="desc">Practical items built for bags, boots, and back seats: torches, straps, pouches, and more.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <h2 class="sectionTitle">About Cheapo Industries</h2>
+        <div class="card" style="padding:18px">
+          <p style="margin:0; color: var(--muted); line-height:1.65; max-width: 85ch;">
+            Cheapo Industries makes and sells all sorts of stuff — the kind of everyday products you don’t want to overthink.
+            We focus on straightforward design, reliable manufacturing, and prices that don’t make you wince.
+          </p>
+          <p style="margin:12px 0 0 0; color: rgba(232,238,247,.78); line-height:1.65; max-width: 85ch;">
+            Questions? Customer services: <a href="tel:+442045381927">020 4538 1927</a>.
+          </p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div>
+          <div style="font-weight:800">Cheapo Industries</div>
+          <div class="small">Customer services: <a href="tel:+442045381927">020 4538 1927</a></div>
+        </div>
+        <div class="small">© <span id="year"></span> Cheapo Industries. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Set current year in the footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
